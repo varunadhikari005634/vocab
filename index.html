@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Vocab Quest · A to Z</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<canvas id="confetti"></canvas>
+
+<header class="topbar">
+  <button class="logo" data-go="home">🦉 <b>Vocab</b>Quest</button>
+  <div class="top-right">
+    <div class="pill" title="Total XP">⭐ <span id="xpTotal">0</span> XP</div>
+    <button class="icon-btn" id="soundBtn" title="Sound on/off">🔊</button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="screen active">
+    <div class="hero">
+      <h1>Level up your <span class="grad">vocab</span>!</h1>
+      <p><span id="totalWords">2661</span> words from Rani Ma'am's A to Z series + CDS PYQs. Pick a letter, pick a game, and go!</p>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><span class="num">1</span> Choose your words</div>
+      <div class="big-choices">
+        <button class="mode-card" id="mixedBtn">
+          <div class="mc-emoji">🌈</div>
+          <div><b>Mixed A–Z</b><small>All <span id="totalWords2">2661</span> words shuffled together</small></div>
+        </button>
+        <button class="mode-card" id="reviewBtn">
+          <div class="mc-emoji">🔁</div>
+          <div><b>My Mistakes</b><small><span id="mistakeCount">0</span> words to revise</small></div>
+        </button>
+      </div>
+      <p class="hint">…or tap a letter:</p>
+      <div class="letters" id="letters"></div>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section id="setup" class="screen">
+    <button class="back" data-go="home">← Back</button>
+    <div class="setup-head">
+      <div class="setup-letter" id="setupLetter">A</div>
+      <div>
+        <h2 id="setupTitle">Words with A</h2>
+        <p id="setupSub">46 words</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><span class="num">2</span> Pick a game</div>
+      <div class="games" id="games"></div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><span class="num">3</span> How many questions?</div>
+      <div class="counts" id="counts"></div>
+    </div>
+
+    <div class="row-end">
+      <button class="btn ghost" id="flashBtn">📇 Flashcards first</button>
+      <button class="btn primary big" id="startBtn">Let's play ▶</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="screen">
+    <div class="quiz-top">
+      <button class="icon-btn" id="quitBtn" title="Quit">✖</button>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div class="pill" id="qCounter">1/10</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat">✅ <span id="scoreNow">0</span></div>
+      <div class="stat streak" id="streakBox">🔥 <span id="streakNow">0</span></div>
+      <div class="stat">⭐ <span id="xpNow">0</span> XP</div>
+    </div>
+
+    <div class="qcard" id="qcard">
+      <div class="qtype" id="qType">Meaning</div>
+      <div class="qprompt" id="qPrompt"></div>
+      <div class="qsub" id="qSub"></div>
+      <div class="options" id="options"></div>
+      <div class="explain hidden" id="explain"></div>
+      <button class="btn primary big hidden" id="nextBtn">Next ➜</button>
+    </div>
+    <p class="kbd-hint">Tip: press 1–4 to answer, Enter for next</p>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="screen">
+    <div class="result-card">
+      <div class="trophy" id="trophy">🏆</div>
+      <h2 id="resTitle">Awesome!</h2>
+      <div class="stars" id="stars"></div>
+      <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/></svg><div class="ring-text"><b id="resPct">0%</b><small id="resScore">0/0</small></div></div>
+      <div class="res-stats">
+        <div><b id="resXp">0</b><small>XP earned</small></div>
+        <div><b id="resStreak">0</b><small>best streak</small></div>
+        <div><b id="resTime">0s</b><small>time</small></div>
+      </div>
+      <div class="row-center">
+        <button class="btn primary" id="againBtn">🔄 Play again</button>
+        <button class="btn ghost" data-go="home">🏠 Home</button>
+      </div>
+    </div>
+    <div class="review" id="review"></div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section id="flash" class="screen">
+    <div class="quiz-top">
+      <button class="icon-btn" data-go="setup" title="Back">←</button>
+      <div class="progress"><div id="flashBar"></div></div>
+      <div class="pill" id="flashCounter">1/10</div>
+    </div>
+    <div class="flip-wrap">
+      <div class="flip" id="flipCard">
+        <div class="face front"><div class="fc-word" id="fcWord"></div><small>tap to flip</small></div>
+        <div class="face back" id="fcBack"></div>
+      </div>
+    </div>
+    <div class="row-center">
+      <button class="btn ghost" id="fcPrev">◀ Prev</button>
+      <button class="btn primary" id="fcNext">Next ▶</button>
+    </div>
+    <div class="row-center"><button class="btn ghost small" id="fcPlay">Done? Start the quiz ▶</button></div>
+  </section>
+</main>
+
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
